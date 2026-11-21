@@ -5,3 +5,5 @@ Thumbs.db
 
 GeekGT.trime.yaml
 GeekGT.trime.custom.yaml
+__pycache__/
+*.pyc
