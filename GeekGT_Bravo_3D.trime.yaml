@@ -140,7 +140,7 @@ preset_color_schemes:
     name: "繁花·3D"
     author: CHEN #作者信息
     dark_scheme: flower_dark
-    back_color: 0xffe9e9e9 #候选区背景状态栏（浅灰，非纯白）
+    back_color: 0xffe5e5e5 #候选区背景状态栏（浅灰，非纯白）
     candidate_separator_color: 0xffd6d6d6 #候选分割背景
     candidate_text_color: 0xff000000 #候选文本
     comment_text_color: 0xff000000 #提示
@@ -160,7 +160,7 @@ preset_color_schemes:
     key_border_color: 0x88b9b9b9 #按键边框颜色
     key_symbol_color: 0x808a8a8a #按键符号
     key_text_color: 0xff000000 #按键文本
-    keyboard_back_color: 0xffe9e9e9 #键盘背景（浅灰）
+    keyboard_back_color: 0xffe5e5e5 #键盘背景（浅灰）
     label_color: 0xff6fa8dc #标签
     off_key_back_color: 0xffb0b0b0 #按键关闭状态背景（中灰，形成明度对比）
     off_key_text_color: 0xff8a8a8a #按键关闭状态文本
