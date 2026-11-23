@@ -99,6 +99,7 @@ def generate_9patch_key(
     shadow_alpha: float,
     radius: float,
     top_highlight: float = 0.0,
+    border_alpha: float = 0.06,
     pill: bool = False,
     pressed: bool = False,
 ) -> None:
@@ -121,7 +122,7 @@ def generate_9patch_key(
         border_rgba = (1.0, 1.0, 1.0, 0.08)
     else:
         shadow_rgba = (0.0, 0.0, 0.0, shadow_alpha if not pressed else shadow_alpha * 0.45)
-        border_rgba = (0.0, 0.0, 0.0, 0.06)
+        border_rgba = (0.0, 0.0, 0.0, border_alpha)
 
     pad_x = 1.0
     if pressed:
@@ -158,7 +159,7 @@ def generate_9patch_key(
             if a_body > 0.0:
                 col = blend_over(col, (br, bg, bb, a_body))
                 # 极克制的键帽轮廓
-                if not is_dark:
+                if not is_dark and border_alpha > 0.0:
                     edge = max(0.0, min(1.0, 1.0 - abs(d_body + 0.5)))
                     if edge > 0.0:
                         col = blend_over(
@@ -199,23 +200,24 @@ def build_textures(args: argparse.Namespace, base_dir: Path, bravo_data: dict) -
     for prefix, sch, is_dark in [("l", light_sch, False), ("d", dark_sch, True)]:
         s_alpha = args.dark_shadow_alpha if is_dark else args.light_shadow_alpha
         t_hl = args.dark_highlight if is_dark else args.light_highlight
+        b_alpha = 0.0 if is_dark else args.light_border_alpha
         # 字母/数字区键帽：默认统一为数字1(gd00)纯色；传 --gradient 时生成16级对角渐变
         if args.gradient:
             for i in range(16):
                 k = f"gd{i:02d}"
                 generate_9patch_key(
-                    bg_dir / f"{prefix}_{k}.9.png", sch[k], is_dark, args.shadow_depth, s_alpha, args.radius, top_highlight=t_hl
+                    bg_dir / f"{prefix}_{k}.9.png", sch[k], is_dark, args.shadow_depth, s_alpha, args.radius, top_highlight=t_hl, border_alpha=b_alpha
                 )
                 count += 1
         else:
             generate_9patch_key(
-                bg_dir / f"{prefix}_gd00.9.png", sch["gd00"], is_dark, args.shadow_depth, s_alpha, args.radius, top_highlight=t_hl
+                bg_dir / f"{prefix}_gd00.9.png", sch["gd00"], is_dark, args.shadow_depth, s_alpha, args.radius, top_highlight=t_hl, border_alpha=b_alpha
             )
             count += 1
         # 常规圆角中性色键（彩色按键 c1/c2/c3/c5/benter/red 保持原版纯色扁平）
         for k in ("bkg", "juhao"):
             generate_9patch_key(
-                bg_dir / f"{prefix}_{k}.9.png", sch[k], is_dark, args.shadow_depth, s_alpha, args.radius, top_highlight=t_hl
+                bg_dir / f"{prefix}_{k}.9.png", sch[k], is_dark, args.shadow_depth, s_alpha, args.radius, top_highlight=t_hl, border_alpha=b_alpha
             )
             count += 1
         # 按下态下沉贴图（无顶部高光）
@@ -227,7 +229,7 @@ def build_textures(args: argparse.Namespace, base_dir: Path, bravo_data: dict) -
             args.shadow_depth,
             s_alpha,
             args.radius,
-            top_highlight=0.0,
+            top_highlight=0.0, border_alpha=b_alpha,
             pressed=True,
         )
         count += 1
@@ -339,10 +341,11 @@ def main() -> None:
     parser.add_argument("--name", default="GeekGT_Bravo_3D", help="生成的主题显示名称 (YAML 顶层 name)")
     parser.add_argument("--bg-folder", default="GeekGT_3D", help="贴图子目录名 (位于 backgrounds/<bg-folder>/)")
     parser.add_argument("--shadow-depth", type=float, default=2.2, help="底部立体阴影厚度 (px，默认 2.2 为原版一半)")
-    parser.add_argument("--light-shadow-alpha", type=float, default=0.26, help="亮色方案底部阴影透明度 (0.0~1.0)")
+    parser.add_argument("--light-shadow-alpha", type=float, default=0.17, help="亮色方案底部阴影透明度 (0.0~1.0)")
     parser.add_argument("--dark-shadow-alpha", type=float, default=0.50, help="暗色方案底部阴影透明度 (0.0~1.0)")
     parser.add_argument("--light-highlight", type=float, default=0.0, help="亮色方案顶部内高光强度 (0.0~1.0)")
     parser.add_argument("--dark-highlight", type=float, default=0.15, help="暗色方案顶部内高光强度 (0.0~1.0)")
+    parser.add_argument("--light-border-alpha", type=float, default=0.06, help="亮色方案1px轮廓描边透明度 (0.0~1.0)")
     parser.add_argument("--radius", type=float, default=22.0, help="普通按键圆角半径 (px，3x密度下约 7dp)")
     parser.add_argument("--pill-radius", type=float, default=56.0, help="左下?123与右下回车大圆角半径 (px，默认56大圆角矩形感)")
     parser.add_argument("--gradient", action="store_true", help="启用16级对角渐变贴图（默认关闭，所有字母与数字键统一为数字1键颜色）")
