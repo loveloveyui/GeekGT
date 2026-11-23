@@ -339,7 +339,7 @@ def main() -> None:
     parser.add_argument("--name", default="GeekGT_Bravo_3D", help="生成的主题显示名称 (YAML 顶层 name)")
     parser.add_argument("--bg-folder", default="GeekGT_3D", help="贴图子目录名 (位于 backgrounds/<bg-folder>/)")
     parser.add_argument("--shadow-depth", type=float, default=2.2, help="底部立体阴影厚度 (px，默认 2.2 为原版一半)")
-    parser.add_argument("--light-shadow-alpha", type=float, default=0.17, help="亮色方案底部阴影透明度 (0.0~1.0)")
+    parser.add_argument("--light-shadow-alpha", type=float, default=0.26, help="亮色方案底部阴影透明度 (0.0~1.0)")
     parser.add_argument("--dark-shadow-alpha", type=float, default=0.50, help="暗色方案底部阴影透明度 (0.0~1.0)")
     parser.add_argument("--light-highlight", type=float, default=0.0, help="亮色方案顶部内高光强度 (0.0~1.0)")
     parser.add_argument("--dark-highlight", type=float, default=0.15, help="暗色方案顶部内高光强度 (0.0~1.0)")
